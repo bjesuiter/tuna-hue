@@ -1,6 +1,6 @@
 # Developing Tuna Hue Control
 
-## Build and install from source
+## Install Dev
 
 Requires macOS 15 or later, Tuna 0.113 or later with a compatible TunaKit, and Xcode. From the outer `tuna-hue` repository root, build and install **Hue Control Dev** into Tuna’s developer extensions folder.
 
@@ -8,11 +8,21 @@ Requires macOS 15 or later, Tuna 0.113 or later with a compatible TunaKit, and X
 bun run install-dev
 ```
 
-The outer repo’s [TunaHueLocalDev Xcode project](scripts/local-extension/TunaHueLocalDev.xcodeproj/project.pbxproj) builds the `HueExtensionDev` target from the pinned inner `TunaExtensions` sources and uses real Hue bridges. Its bundle ID is `de.bjesuiter.tuna.hue.dev`. Dev and Store have separate catalog IDs and bridge pairings, so pair the bridge once in each variant you use.
+The outer repo’s [TunaHueLocalDev Xcode project](scripts/local-extension/TunaHueLocalDev.xcodeproj/project.pbxproj) builds the `HueExtensionDev` target from the pinned inner `TunaExtensions` sources and uses real Hue bridges. Its bundle ID is `de.bjesuiter.tuna.hue.dev`. Dev has its own catalog IDs and bridge pairing, so you can use it alongside LocalProd or Store.
 
 The install command restarts Tuna. To build without installing, run `bun run build:plugin`. For local Apple Development signing, set `TUNA_DEVELOPMENT_TEAM` and `TUNA_CODE_SIGN_IDENTITY` in the outer repo’s ignored `.env.local`. Use your team ID and the certificate SHA-1 from `security find-identity -v -p codesigning`. Tuna supplies the TunaKit framework at runtime. [Tuna extension development guide](https://tunaformac.com/docs/building-an-extension#step-4-run-it)
 
 After restarting, look for **Hue Groups Dev** in **Tuna Settings → Sources** or search for **Connect First Hue Bridge (Dev)** in the launcher.
+
+## Install LocalProd
+
+**LocalProd** is the Release build from the inner `TunaExtensions` repo, signed with your local Apple Development identity. **Store** is the version published through the Tuna Store. Both use the bundle ID `com.brnbw.tuna.plugins.hue`.
+
+With the signing variables set in the outer repo’s `.env.local`, run this from the outer repo root, then quit and reopen Tuna.
+
+```sh
+bun --env-file=.env.local exec 'DEV_BUNDLE_SIGN_IDENTITY="$TUNA_CODE_SIGN_IDENTITY" TunaExtensions/scripts/tuna-extension install --scheme HueExtension --release'
+```
 
 ## Package a release for review
 
