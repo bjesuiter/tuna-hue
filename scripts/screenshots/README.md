@@ -34,7 +34,8 @@ repository root after preparing the guest below.
 bun run screenshots
 ```
 
-The command builds the outer repo's `HueExtensionVM` target once. It uses
+The command builds the outer repo's `HueExtensionVM` target in the
+[`TunaHueLocalDev` project](../local-extension/TunaHueLocalDev.xcodeproj/project.pbxproj) once. It uses
 the pinned inner `TunaExtensions` repo's Swift sources, icon, Info.plist
 and TunaKit lockfile. The target compiles the outer repo's
 `HueVMNetwork.swift` for the loopback discovery endpoint and guest test CA.

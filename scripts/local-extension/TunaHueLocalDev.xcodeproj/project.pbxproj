@@ -16,6 +16,16 @@
 		AAAAAAAAAAAAAAAAAAAAAABA /* HueItems.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAAAAAAAAAAAAAAAAAAAAAB9; };
 		AAAAAAAAAAAAAAAAAAAAAABC /* HuePairing.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAAAAAAAAAAAAAAAAAAAAABB; };
 		AAAAAAAAAAAAAAAAAAAAAABE /* HueVMNetwork.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAAAAAAAAAAAAAAAAAAAAABD; };
+		BBBBBBBBBBBBBBBBBBBB0001 /* HueActions.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAAAAAAAAAAAAAAAAAAAAAB5; };
+		BBBBBBBBBBBBBBBBBBBB0002 /* HueBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAAAAAAAAAAAAAAAAAAAAAA9; };
+		BBBBBBBBBBBBBBBBBBBB0003 /* HueCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBBBBBBBBBBBBBBBBBBB000D; };
+		BBBBBBBBBBBBBBBBBBBB0004 /* HueConnections.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAAAAAAAAAAAAAAAAAAAAAB0; };
+		BBBBBBBBBBBBBBBBBBBB0005 /* HueExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBBBBBBBBBBBBBBBBBBB000E; };
+		BBBBBBBBBBBBBBBBBBBB0006 /* HueItems.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBBBBBBBBBBBBBBBBBBB000F; };
+		BBBBBBBBBBBBBBBBBBBB0007 /* HuePairing.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAAAAAAAAAAAAAAAAAAAAABB; };
+		BBBBBBBBBBBBBBBBBBBB0008 /* HueNetwork.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBBBBBBBBBBBBBBBBBBB000B; };
+		BBBBBBBBBBBBBBBBBBBB0009 /* HueAlertIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = AAAAAAAAAAAAAAAAAAAAAAB2; };
+		BBBBBBBBBBBBBBBBBBBB000A /* TunaKit in Frameworks */ = {isa = PBXBuildFile; productRef = AAAAAAAAAAAAAAAAAAAAAA10; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -29,7 +39,13 @@
 		AAAAAAAAAAAAAAAAAAAAAAB7 /* HueCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "../../TunaExtensions/HueExtension/HueCatalog.swift"; sourceTree = "<group>"; };
 		AAAAAAAAAAAAAAAAAAAAAAB9 /* HueItems.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "../../TunaExtensions/HueExtension/HueItems.swift"; sourceTree = "<group>"; };
 		AAAAAAAAAAAAAAAAAAAAAABB /* HuePairing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "../../TunaExtensions/HueExtension/HuePairing.swift"; sourceTree = "<group>"; };
-		AAAAAAAAAAAAAAAAAAAAAABD /* HueVMNetwork.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HueVMNetwork.swift; sourceTree = "<group>"; };
+		AAAAAAAAAAAAAAAAAAAAAABD /* HueVMNetwork.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "../screenshots/HueVMNetwork.swift"; sourceTree = "<group>"; };
+		BBBBBBBBBBBBBBBBBBBB000B /* HueNetwork.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "../../TunaExtensions/HueExtension/HueNetwork.swift"; sourceTree = "<group>"; };
+		BBBBBBBBBBBBBBBBBBBB000C /* TunaHueDev.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = TunaHueDev.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		BBBBBBBBBBBBBBBBBBBB000D /* HueCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HueCatalog.swift; sourceTree = DERIVED_FILE_DIR; };
+		BBBBBBBBBBBBBBBBBBBB000E /* HueExtension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HueExtension.swift; sourceTree = DERIVED_FILE_DIR; };
+		BBBBBBBBBBBBBBBBBBBB000F /* HueItems.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HueItems.swift; sourceTree = DERIVED_FILE_DIR; };
+		BBBBBBBBBBBBBBBBBBBB0010 /* DevInfo.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = DevInfo.plist; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -42,26 +58,31 @@
 				AAAAAAAAAAAAAAAAAAAAAAB0 /* HueConnections.swift */,
 				AAAAAAAAAAAAAAAAAAAAAAA8 /* HueExtension.swift */,
 				AAAAAAAAAAAAAAAAAAAAAAB9 /* HueItems.swift */,
+				BBBBBBBBBBBBBBBBBBBB000B /* HueNetwork.swift */,
 				AAAAAAAAAAAAAAAAAAAAAABB /* HuePairing.swift */,
 				AAAAAAAAAAAAAAAAAAAAAABD /* HueVMNetwork.swift */,
 				AAAAAAAAAAAAAAAAAAAAAAA7 /* Info.plist */,
 				AAAAAAAAAAAAAAAAAAAAAAB2 /* HueAlertIcon.png */,
-
-
-
-
-
-
-
-
+				BBBBBBBBBBBBBBBBBBBB0010 /* DevInfo.plist */,
+				BBBBBBBBBBBBBBBBBBBB0011 /* Generated Dev Sources */,
 				AAAAAAAAAAAAAAAAAAAAAAA4 /* Products */,
 			);
 			sourceTree = "<group>";
 		};
 		AAAAAAAAAAAAAAAAAAAAAAA4 /* Products */ = {
 			isa = PBXGroup;
-			children = (AAAAAAAAAAAAAAAAAAAAAAA6);
+			children = (AAAAAAAAAAAAAAAAAAAAAAA6, BBBBBBBBBBBBBBBBBBBB000C);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		BBBBBBBBBBBBBBBBBBBB0011 /* Generated Dev Sources */ = {
+			isa = PBXGroup;
+			children = (
+				BBBBBBBBBBBBBBBBBBBB000D /* HueCatalog.swift */,
+				BBBBBBBBBBBBBBBBBBBB000E /* HueExtension.swift */,
+				BBBBBBBBBBBBBBBBBBBB000F /* HueItems.swift */,
+			);
+			name = "Generated Dev Sources";
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -71,6 +92,12 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (AAAAAAAAAAAAAAAAAAAAAAAE);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BBBBBBBBBBBBBBBBBBBB0012 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (BBBBBBBBBBBBBBBBBBBB000A);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
@@ -91,6 +118,21 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		BBBBBBBBBBBBBBBBBBBB0013 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BBBBBBBBBBBBBBBBBBBB0001 /* HueActions.swift in Sources */,
+				BBBBBBBBBBBBBBBBBBBB0002 /* HueBridge.swift in Sources */,
+				BBBBBBBBBBBBBBBBBBBB0003 /* HueCatalog.swift in Sources */,
+				BBBBBBBBBBBBBBBBBBBB0004 /* HueConnections.swift in Sources */,
+				BBBBBBBBBBBBBBBBBBBB0005 /* HueExtension.swift in Sources */,
+				BBBBBBBBBBBBBBBBBBBB0006 /* HueItems.swift in Sources */,
+				BBBBBBBBBBBBBBBBBBBB0007 /* HuePairing.swift in Sources */,
+				BBBBBBBBBBBBBBBBBBBB0008 /* HueNetwork.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXResourcesBuildPhase section */
@@ -100,7 +142,36 @@
 			files = (AAAAAAAAAAAAAAAAAAAAAAB3);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		BBBBBBBBBBBBBBBBBBBB0014 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (BBBBBBBBBBBBBBBBBBBB0009);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		BBBBBBBBBBBBBBBBBBBB0015 /* Prepare Dev Sources */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			inputPaths = (
+				"$(SRCROOT)/prepare-dev-sources.sh",
+				"$(SRCROOT)/../../TunaExtensions/HueExtension/HueCatalog.swift",
+				"$(SRCROOT)/../../TunaExtensions/HueExtension/HueExtension.swift",
+				"$(SRCROOT)/../../TunaExtensions/HueExtension/HueItems.swift",
+			);
+			name = "Prepare Dev Sources";
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/HueCatalog.swift",
+				"$(DERIVED_FILE_DIR)/HueExtension.swift",
+				"$(DERIVED_FILE_DIR)/HueItems.swift",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/bash;
+			shellScript = "/bin/bash \"$SCRIPT_INPUT_FILE_0\"";
+		};
+/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXNativeTarget section */
 		AAAAAAAAAAAAAAAAAAAAAAA5 /* HueExtensionVM */ = {
@@ -113,6 +184,23 @@
 			packageProductDependencies = (AAAAAAAAAAAAAAAAAAAAAA10);
 			productName = TunaHue;
 			productReference = AAAAAAAAAAAAAAAAAAAAAAA6;
+			productType = "com.apple.product-type.framework";
+		};
+		BBBBBBBBBBBBBBBBBBBB0016 /* HueExtensionDev */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = BBBBBBBBBBBBBBBBBBBB0017;
+			buildPhases = (
+				BBBBBBBBBBBBBBBBBBBB0015 /* Prepare Dev Sources */,
+				BBBBBBBBBBBBBBBBBBBB0013 /* Sources */,
+				BBBBBBBBBBBBBBBBBBBB0012 /* Frameworks */,
+				BBBBBBBBBBBBBBBBBBBB0014 /* Resources */,
+			);
+			buildRules = ();
+			dependencies = ();
+			name = HueExtensionDev;
+			packageProductDependencies = (AAAAAAAAAAAAAAAAAAAAAA10);
+			productName = TunaHueDev;
+			productReference = BBBBBBBBBBBBBBBBBBBB000C;
 			productType = "com.apple.product-type.framework";
 		};
 /* End PBXNativeTarget section */
@@ -129,7 +217,7 @@
 			productRefGroup = AAAAAAAAAAAAAAAAAAAAAAA4;
 			projectDirPath = "";
 			projectRoot = "";
-			targets = (AAAAAAAAAAAAAAAAAAAAAAA5);
+			targets = (AAAAAAAAAAAAAAAAAAAAAAA5, BBBBBBBBBBBBBBBBBBBB0016);
 		};
 /* End PBXProject section */
 
@@ -183,6 +271,37 @@
 			};
 			name = Release;
 		};
+		BBBBBBBBBBBBBBBBBBBB0018 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				DEFINES_MODULE = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				INFOPLIST_FILE = DevInfo.plist;
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/../Frameworks");
+				PRODUCT_BUNDLE_IDENTIFIER = de.bjesuiter.tuna.hue.dev;
+				PRODUCT_NAME = TunaHueDev;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		BBBBBBBBBBBBBBBBBBBB0019 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				DEFINES_MODULE = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				INFOPLIST_FILE = DevInfo.plist;
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/../Frameworks");
+				PRODUCT_BUNDLE_IDENTIFIER = de.bjesuiter.tuna.hue.dev;
+				PRODUCT_NAME = TunaHueDev;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -195,6 +314,12 @@
 		AAAAAAAAAAAAAAAAAAAAAA12 = {
 			isa = XCConfigurationList;
 			buildConfigurations = (AAAAAAAAAAAAAAAAAAAAAA15, AAAAAAAAAAAAAAAAAAAAAA16);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		BBBBBBBBBBBBBBBBBBBB0017 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (BBBBBBBBBBBBBBBBBBBB0018, BBBBBBBBBBBBBBBBBBBB0019);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};

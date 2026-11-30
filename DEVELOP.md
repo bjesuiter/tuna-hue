@@ -2,15 +2,17 @@
 
 ## Build and install from source
 
-Requires macOS 15 or later, Tuna 0.113 or later with a compatible TunaKit, and Xcode. The Xcode project in `TunaExtensions` accepts TunaKit 1.23.x. From the outer repository root, build and install the extension into Tuna’s developer extensions folder.
+Requires macOS 15 or later, Tuna 0.113 or later with a compatible TunaKit, and Xcode. From the outer `tuna-hue` repository root, build and install **Hue Control Dev** into Tuna’s developer extensions folder.
 
 ```sh
 bun run install-dev
 ```
 
+The outer repo’s [TunaHueLocalDev Xcode project](scripts/local-extension/TunaHueLocalDev.xcodeproj/project.pbxproj) builds the `HueExtensionDev` target from the pinned inner `TunaExtensions` sources and uses real Hue bridges. Its bundle ID is `de.bjesuiter.tuna.hue.dev`. Dev and Store have separate catalog IDs and bridge pairings, so pair the bridge once in each variant you use.
+
 The install command restarts Tuna. To build without installing, run `bun run build:plugin`. For local Apple Development signing, set `TUNA_DEVELOPMENT_TEAM` and `TUNA_CODE_SIGN_IDENTITY` in the outer repo’s ignored `.env.local`. Use your team ID and the certificate SHA-1 from `security find-identity -v -p codesigning`. Tuna supplies the TunaKit framework at runtime. [Tuna extension development guide](https://tunaformac.com/docs/building-an-extension#step-4-run-it)
 
-Check **Tuna Settings → Sources** after restarting. **Hue Groups** is the catalog exposed by the extension.
+After restarting, look for **Hue Groups Dev** in **Tuna Settings → Sources** or search for **Connect First Hue Bridge (Dev)** in the launcher.
 
 ## Package a release for review
 
