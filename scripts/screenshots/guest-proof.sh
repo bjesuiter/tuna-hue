@@ -301,8 +301,6 @@ capture turn-on
 
 step="capture Living Room with Turn Off"
 open 'tuna://search?q=Living%20Room'
-wait_for search_ready 'Living Room' 'Turn On'
-select_action 'Turn Off'
 wait_for search_ready 'Living Room' 'Turn Off'
 if ! expanded_search_ready 'Living Room' 'Turn Off'; then press down; fi
 wait_for expanded_search_ready 'Living Room' 'Turn Off'
