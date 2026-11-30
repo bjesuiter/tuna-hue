@@ -34,7 +34,14 @@ repository root after preparing the guest below.
 bun run screenshots
 ```
 
-The command builds the current extension once. It captures all ten states
+The command builds the outer repo's `HueExtensionVM` target once. It uses
+the pinned inner `TunaExtensions` repo's Swift sources, icon, Info.plist
+and TunaKit lockfile. The target compiles the outer repo's
+`HueVMNetwork.swift` for the loopback discovery endpoint and guest test CA.
+The store build uses the inner repo's production network configuration.
+Run `bun run screenshots:build` to build the VM framework on its own.
+
+The runner captures all ten states
 in light appearance, then repeats in a fresh clone in dark appearance. Each
 clone starts with an unpaired mock bridge and verifies the selected appearance
 in System Settings before launching Tuna. After removing the clones, the
@@ -138,20 +145,13 @@ guest restricts that port, run `sudo "$(command -v bun)" server.ts`.
 bun server.ts
 ```
 
-In Tuna, choose **Enter IP Address…**. Use address `127.0.0.1`, bridge ID
-`001788fffe000001`, the CA PEM path printed by the server, and the application
-key `tuna-hue-demo-key`. The server starts with **Bedroom** off, **Living Room**
-on, and **Kitchen** offline. Restart it to reset the rooms. Each server run
-generates a new CA, so use the newly printed path when connecting again.
-
-For automatic pairing with the mock, quit Tuna and pass the discovery URL and
-CA path when launching it again. Use
-`https://127.0.0.1/__mock/discovery` for the direct server, or the Portless URL
-below with the same path.
+For interactive testing, install the VM framework in the guest's
+`ExtensionsDev` folder, quit Tuna, and launch it with the mock CA path.
+The VM build discovers the direct mock server at
+`https://127.0.0.1/__mock/discovery`.
 
 ```sh
 open -a Tuna \
-  --env TUNA_HUE_DISCOVERY_URL=https://127.0.0.1/__mock/discovery \
   --env "TUNA_HUE_DISCOVERY_CA_PEM=$bridge_ca"
 ```
 
@@ -162,9 +162,11 @@ Set `bridge_ca` to the CA PEM path printed by the mock. After choosing
 curl --fail --cacert "$bridge_ca" -X POST https://127.0.0.1/__mock/link-button
 ```
 
-The paired bridge keeps the configured CA path for subsequent requests. On a
-persistent guest, disconnect the mock before stopping it. When you next
-launch Tuna normally, it uses Philips discovery.
+For manual pairing, enter address `127.0.0.1`, bridge ID `001788fffe000001`
+and application key `tuna-hue-demo-key`. The server starts with **Bedroom**
+off, **Living Room** on, and **Kitchen** offline. It generates a new CA on
+every restart, so relaunch Tuna with the new CA path. On a persistent guest,
+disconnect the mock before stopping it.
 
 ### Named mock URL with Portless
 
@@ -187,9 +189,9 @@ curl --fail --cacert "$bridge_ca" https://hue-bridge.localhost/api/config
 ```
 
 Set `bridge_cert`, `bridge_key`, and `bridge_ca` to the printed bridge
-certificate, private key file, and CA PEM paths. In Tuna, enter
-`hue-bridge.localhost` as the bridge address and use the same bridge ID, CA PEM,
-and application key as above. Portless may request administrator access to bind
+certificate, private key file, and CA PEM paths. Launch Tuna with the CA path
+as above. In the manual pairing form, use `hue-bridge.localhost` as the bridge
+address and enter the same bridge ID and application key. Portless may request administrator access to bind
 port 443 and sync the name for macOS's resolver.
 
 Stop the proxy with `npx --yes portless@0.18.1 proxy stop` from the same

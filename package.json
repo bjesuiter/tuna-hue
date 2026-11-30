@@ -12,6 +12,7 @@
     "install-dev": "bun run build:plugin && bun run install:plugin",
     "package:plugin": "bun --env-file=.env.local exec 'bash scripts/package-plugin.sh'",
     "screenshots": "bash scripts/screenshots/proof.sh --publish",
+    "screenshots:build": "bun --env-file=.env.local exec 'bash scripts/screenshots/build-vm.sh'",
     "sync-screenshots": "bash scripts/sync-screenshots.sh",
     "screenshots:proof": "bash scripts/screenshots/proof.sh"
   }

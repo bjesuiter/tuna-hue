@@ -65,9 +65,9 @@ command -v bun >/dev/null
 [[ "$image" != */* || "$image" =~ @sha256:[[:xdigit:]]{64}$ ]] ||
   { echo "Remote VM references must include an OCI SHA-256 digest." >&2; exit 1; }
 
-step="build TunaHue.framework"
-bun run build:plugin
-framework="${TUNA_EXTENSION_DERIVED_DATA:-TunaExtensions/build/dd}/HueExtension/Build/Products/Release/TunaHue.framework"
+step="build the Hue screenshot VM framework"
+bun run screenshots:build
+framework=build/hue-screenshot-vm/Build/Products/Release/TunaHue.framework
 [[ -f "$framework/TunaHue" ]]
 staging=$(mktemp -d "${TMPDIR:-/tmp}/tuna-hue-proof.XXXXXXXX")
 xcrun swiftc -target arm64-apple-macos15 scripts/screenshots/tuna-windows.swift -o "$staging/tuna-windows"
@@ -87,7 +87,7 @@ cp scripts/screenshots/guest-proof.sh "$staging/guest-proof.sh"
 cp scripts/screenshots/order.txt "$staging/order.txt"
 payload=(guest-proof.sh tuna-windows order.txt)
 if [[ -n "$mode" ]]; then
-  cp -L "$(command -v bun)" "$staging/bun"
+  cp -L "$(bun -e 'console.log(process.execPath)')" "$staging/bun"
   cp packages/hue-mock/server.ts "$staging/mock-hue.ts"
   payload+=(bun mock-hue.ts)
 fi

@@ -14,7 +14,7 @@ let dimensionsBySlug: [String: (Int, Int)] = [
   "disconnect-bridge": (744, 692),
   "find-hue-command": (1584, 1652),
   "manage-bridges": (1008, 712),
-  "manual-connection": (928, 1172),
+  "manual-connection": (928, 1060),
   "press-link-button": (1128, 976),
   "turn-off": (1584, 1652),
   "turn-on": (960, 495),

@@ -138,8 +138,7 @@ if [[ "$mode" == --all ]]; then
       curl --fail --silent --cacert "$bridge_ca" https://127.0.0.1/__mock/discovery >/dev/null
   }
   wait_for mock_ready || { cat mock.log >&2; exit 1; }
-  discovery=https://127.0.0.1/__mock/discovery
-  launch_args+=(--env "TUNA_HUE_DISCOVERY_URL=$discovery" --env "TUNA_HUE_DISCOVERY_CA_PEM=$bridge_ca")
+  launch_args+=(--env "TUNA_HUE_DISCOVERY_CA_PEM=$bridge_ca")
 fi
 step="launch Tuna after installing the extension"
 tuna_running() {
@@ -149,8 +148,7 @@ wait_for tuna_running
 if [[ "$mode" == --all ]]; then
   step="verify Tuna received the mock discovery configuration"
   environment=$(ps eww -p "$(pgrep -x Tuna)" -o command=)
-  [[ "$environment" == *"TUNA_HUE_DISCOVERY_URL=$discovery"* &&
-     "$environment" == *"TUNA_HUE_DISCOVERY_CA_PEM=$bridge_ca"* ]]
+  [[ "$environment" == *"TUNA_HUE_DISCOVERY_CA_PEM=$bridge_ca"* ]]
   unset environment
 fi
 launcher_window() {
@@ -281,6 +279,21 @@ search_ready() {
   launcher_window && observe && has_label "$1" && has_label "$2"
 }
 
+expanded_search_ready() {
+  search_ready "$@" && ./tuna-windows | jq -e --argjson id "$window" '
+    any(.[]; .kCGWindowNumber == $id and .kCGWindowBounds.Height == 826)
+  ' >/dev/null
+}
+
+select_action() {
+  press tab
+  pb type "$1" --app "$tuna" --foreground --accept-dispatched >type.json || true
+  if jq -e '.outcome.retry_safe and (.outcome.mutation_dispatched == false)' type.json >/dev/null; then
+    pb type "$1" --foreground --no-auto-focus --accept-dispatched >type.json || true
+  fi
+  jq -e '.success or .outcome.mutation_dispatched' type.json >/dev/null || { cat type.json >&2; return 1; }
+}
+
 step="capture Bedroom with Turn On"
 open 'tuna://search?q=Bedroom'
 wait_for search_ready Bedroom 'Turn On'
@@ -288,16 +301,20 @@ capture turn-on
 
 step="capture Living Room with Turn Off"
 open 'tuna://search?q=Living%20Room'
+wait_for search_ready 'Living Room' 'Turn On'
+select_action 'Turn Off'
 wait_for search_ready 'Living Room' 'Turn Off'
-press down
-wait_for search_ready 'Living Room' 'Turn Off'
+if ! expanded_search_ready 'Living Room' 'Turn Off'; then press down; fi
+wait_for expanded_search_ready 'Living Room' 'Turn Off'
 capture turn-off
 
 step="capture offline Kitchen with Check Connection"
 open 'tuna://search?q=Kitchen'
 wait_for search_ready Kitchen 'Check Connection'
-press down
+select_action 'Check Connection'
 wait_for search_ready Kitchen 'Check Connection'
+if ! expanded_search_ready Kitchen 'Check Connection'; then press down; fi
+wait_for expanded_search_ready Kitchen 'Check Connection'
 capture check-connection
 
 step="capture the Manage Hue Bridges dialog"
