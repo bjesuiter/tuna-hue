@@ -40,7 +40,7 @@ The command uses the inner `TunaExtensions` repo’s packager to build the signe
 
 Tuna Hue Control uses the local Hue CLIP v2 API for rooms, zones, and their grouped lights. It reads group power and device connectivity on catalog scans. **Check Connection** refreshes the selected offline group from its bridge and updates the available actions.
 
-TunaKit stores each bridge connection and keeps its application key in macOS Keychain. It verifies the bridge certificate against the Hue CA and bridge ID. If a saved address stops responding, the extension looks for an updated address with the same bridge ID and uses it for the current Tuna session. Edit the address in Connections to keep it across restarts. A scan can still load groups from other bridges when one bridge is unavailable. Check the **Hue Groups** catalog diagnostics for scan status.
+TunaKit stores each bridge connection and keeps its application key in macOS Keychain. It verifies the bridge certificate against the Hue CA and bridge ID. If a saved address stops responding, the extension looks for an updated address with the same bridge ID and uses it for the current Tuna session. Edit the address in Connections to keep it across restarts. A scan can still load groups from other bridges when one bridge is unavailable. Check the **Hue Rooms and Zones** catalog diagnostics for scan status.
 
 ## Add an existing application key
 

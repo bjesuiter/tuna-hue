@@ -36,6 +36,7 @@ rewrite "$SCRIPT_INPUT_FILE_2" "$SCRIPT_OUTPUT_FILE_1" \
   'Search for Hue Bridges in' 'Search for Hue Bridges Dev in' \
   'or Verify Hue Bridge after' 'or Verify Hue Bridge (Dev) after' \
   '"hue.groups"' '"hue-dev.groups"' \
+  '"Hue Rooms and Zones"' '"Hue Rooms and Zones Dev"' \
   '"hue.bridge-commands"' '"hue-dev.bridge-commands"' \
   '"hue.bridges"' '"hue-dev.bridges"' \
   '"Hue Bridges"' '"Hue Bridges Dev"' \
