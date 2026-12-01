@@ -26,14 +26,19 @@ rewrite "$SCRIPT_INPUT_FILE_1" "$SCRIPT_OUTPUT_FILE_0" \
   'first ? "Connect First Hue Bridge (Dev)" : "Add Hue Bridge (Dev)"' \
   'title: "Verify Hue Bridge"' 'title: "Verify Hue Bridge (Dev)"' \
   'title: "Manage Hue Bridges"' 'title: "Manage Hue Bridges (Dev)"' \
-  'Run Verify Hue Bridge to' 'Run Verify Hue Bridge (Dev) to' \
+  'Open Hue Bridges and run Verify Hue Bridge to' 'Open Hue Bridges Dev and run Verify Hue Bridge (Dev) to' \
   'detail: "Philips Hue"' 'detail: "Philips Hue (Dev)"'
 
 rewrite "$SCRIPT_INPUT_FILE_2" "$SCRIPT_OUTPUT_FILE_1" \
   '@objc(HueExtension)' '@objc(HueExtensionDev)' \
   '"Hue Control"' '"Hue Control Dev"' \
-  'run Verify Hue Bridge in' 'run Verify Hue Bridge (Dev) in' \
+  'Search for Hue Bridges in' 'Search for Hue Bridges Dev in' \
+  'or Verify Hue Bridge after' 'or Verify Hue Bridge (Dev) after' \
   '"hue.groups"' '"hue-dev.groups"' \
+  '"hue.bridge-commands"' '"hue-dev.bridge-commands"' \
+  '"hue.bridges"' '"hue-dev.bridges"' \
+  '"Hue Bridges"' '"Hue Bridges Dev"' \
+  '"Hue Bridge Commands"' '"Hue Bridge Commands Dev"' \
   '"hue.actions"' '"hue-dev.actions"' \
   '"Hue Groups"' '"Hue Groups Dev"' \
   '"Hue Actions"' '"Hue Actions Dev"'

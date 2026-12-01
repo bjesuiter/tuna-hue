@@ -6,7 +6,7 @@ Control Philips Hue rooms and zones from the [Tuna launcher](https://tunaformac.
 
 You’ll need macOS 15 or later, Tuna 0.113 or later, and a Philips Hue Bridge on the same network as your Mac. The extension is currently installed from source. [Build and installation instructions](DEVELOP.md#build-and-install-from-source)
 
-1. In Tuna, search for **Hue** and choose **Connect First Hue Bridge**. If the command is missing, open Tuna’s **Sources** settings and set **Hue Groups → In global search** to **All**.
+1. In Tuna, search for **Hue Bridges**, press **Right Arrow**, and choose **Connect First Hue Bridge**. On Hue Control 0.1, find that command directly in search. If it’s missing in 0.1, set **Hue Groups → In global search** to **All** in Tuna’s Sources settings.
 
    <img src="packages/website/src/assets/screenshots/01-find-hue-command-light.png" alt="Connect First Hue Bridge selected in Tuna search" width="480">
 

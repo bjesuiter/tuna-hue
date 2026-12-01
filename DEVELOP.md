@@ -12,7 +12,7 @@ The outer repo’s [TunaHueLocalDev Xcode project](scripts/local-extension/TunaH
 
 The install command restarts Tuna. To build without installing, run `bun run build:plugin`. For local Apple Development signing, set `TUNA_DEVELOPMENT_TEAM` and `TUNA_CODE_SIGN_IDENTITY` in the outer repo’s ignored `.env.local`. Use your team ID and the certificate SHA-1 from `security find-identity -v -p codesigning`. Tuna supplies the TunaKit framework at runtime. [Tuna extension development guide](https://tunaformac.com/docs/building-an-extension#step-4-run-it)
 
-After restarting, run **Connect First Hue Bridge (Dev)** to pair a bridge or **Manage Hue Bridges (Dev)** to edit, test, or remove a saved connection. The same connections appear under **Tuna Settings → Sources → Hue Control Dev → Connections**. Re-pair bridges from earlier Dev builds or enter their existing keys in Connections.
+After restarting, search for **Hue Bridges Dev** and press **Right Arrow**. Run **Connect First Hue Bridge (Dev)** to pair a bridge or **Manage Hue Bridges (Dev)** to edit, test, or remove a saved connection. The same connections appear under **Tuna Settings → Sources → Hue Control Dev → Connections**. Re-pair bridges from earlier Dev builds or enter their existing keys in Connections.
 
 ## Install LocalProd
 
@@ -61,7 +61,7 @@ hue_ca="$HOME/Downloads/hue-ca.pem"
   "https://$bridge_id/api"
 ```
 
-Copy the returned `success.username` into the **Application Key** field. Save the connection, then run **Verify Hue Bridge** (or **Verify Hue Bridge (Dev)** for the dev variant) and confirm the bridge shown. If the bridge reports that the link button was not pressed, press it again immediately before retrying. [Philips Hue pairing guide](https://developers.meethue.com/develop/get-started-2/)
+Copy the returned `success.username` into the **Application Key** field. Save the connection, browse **Hue Bridges** (or **Hue Bridges Dev**), run **Verify Hue Bridge**, and confirm the bridge shown. If the bridge reports that the link button was not pressed, press it again immediately before retrying. [Philips Hue pairing guide](https://developers.meethue.com/develop/get-started-2/)
 
 ## Marketing site
 

@@ -14,9 +14,9 @@ only when provisioning or rebuilding the guest or diagnosing a guest problem.
 
 - `bun run screenshots:proof` stages the launcher screenshots in light and dark.
 - `bun run screenshots:proof --all` stages all 20 walkthrough PNGs for inspection.
-- `bun run screenshots:proof --fresh-scope` checks whether a clean guest finds
-  Hue in global search without forcing the scope. Tuna 0.113 and 0.114 have
-  reproduced the failure.
+- `bun run screenshots:proof --fresh-scope` checks that a clean guest finds
+  Hue Bridges in global search and Connect First Hue Bridge inside it without
+  forcing the scope.
 - `bun run screenshots` publishes the validated website PNGs and syncs six
   light captures to `media/screenshots/hue/` in the inner `TunaExtensions`
   repo. Use this when asked to update the screenshots.
