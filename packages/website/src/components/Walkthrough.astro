@@ -17,10 +17,6 @@ import manualLight from '../assets/screenshots/07-manual-connection-light.png';
 import manualDark from '../assets/screenshots/07-manual-connection-dark.png';
 import checkConnectionLight from '../assets/screenshots/08-check-connection-light.png';
 import checkConnectionDark from '../assets/screenshots/08-check-connection-dark.png';
-import manageBridgesLight from '../assets/screenshots/09-manage-bridges-light.png';
-import manageBridgesDark from '../assets/screenshots/09-manage-bridges-dark.png';
-import disconnectLight from '../assets/screenshots/10-disconnect-bridge-light.png';
-import disconnectDark from '../assets/screenshots/10-disconnect-bridge-dark.png';
 
 const installHref = import.meta.env.BASE_URL.replace(/\/$/, '') + '/install/';
 const pairingShots = [
@@ -110,11 +106,7 @@ const pairingShots = [
           <span class="indicator" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         </summary>
         <div class="answer">
-          <p>Run <strong>Add Hue Bridge</strong> to connect another bridge. To remove one, run <strong>Manage Hue Bridges</strong>, select the bridge, and confirm <strong>Disconnect</strong>. Tuna removes its saved application key from this Mac.</p>
-          <JourneyShots album="Manage Hue bridges" shots={[
-            { light: manageBridgesLight, dark: manageBridgesDark, alt: 'Manage Hue Bridges dialog with a connected bridge selected.', caption: 'Select the bridge to remove' },
-            { light: disconnectLight, dark: disconnectDark, alt: 'Disconnect confirmation explaining that Tuna removes the saved application key.', caption: 'Confirm disconnect' },
-          ]} />
+          <p>Run <strong>Add Hue Bridge</strong> to pair another bridge. To edit or remove a connection, open <strong>Tuna Settings → Sources → Hue Control → Connections</strong>. If you already have an application key, add it there and run <strong>Verify Hue Bridge</strong> in the launcher.</p>
         </div>
       </details>
     </div>

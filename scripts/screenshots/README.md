@@ -16,8 +16,6 @@ The website shows both appearances, and the repository README uses the light var
 | 06 | Select **Living Room** with **Turn Off** |
 | 07 | Open **Enter Hue Bridge IP Address**, which asks for the bridge’s local IPv4 address |
 | 08 | Select offline **Kitchen** with **Check Connection** |
-| 09 | Open **Manage Hue Bridges** |
-| 10 | Confirm disconnecting **Demo Hue Bridge** |
 
 The manual setup FAQ shows captures 07, 03, and 04 in that order. The link-button
 prompt and confirmation are shared with the automatic setup walkthrough.

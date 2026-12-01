@@ -337,15 +337,3 @@ wait_for search_ready Kitchen 'Check Connection'
 if ! expanded_search_ready Kitchen 'Check Connection'; then press down; fi
 wait_for expanded_search_ready Kitchen 'Check Connection'
 capture check-connection
-
-step="capture the Manage Hue Bridges dialog"
-open 'tuna://search?q=Manage%20Hue%20Bridges'
-wait_for search_ready 'Manage Hue Bridges' Run
-press return
-wait_for dialog 'Choose a connected bridge to disconnect.'
-capture manage-bridges
-button 'Disconnect…'
-
-step="capture the disconnect confirmation"
-wait_for dialog 'Disconnect “Demo Hue Bridge”?'
-capture disconnect-bridge

@@ -22,13 +22,17 @@ rewrite() {
 }
 
 rewrite "$SCRIPT_INPUT_FILE_1" "$SCRIPT_OUTPUT_FILE_0" \
-  '"Manage Hue Bridges" : (first ? "Connect First Hue Bridge" : "Add Hue Bridge")' \
-  '"Manage Hue Bridges (Dev)" : (first ? "Connect First Hue Bridge (Dev)" : "Add Hue Bridge (Dev)")' \
+  'first ? "Connect First Hue Bridge" : "Add Hue Bridge"' \
+  'first ? "Connect First Hue Bridge (Dev)" : "Add Hue Bridge (Dev)"' \
+  'title: "Verify Hue Bridge"' 'title: "Verify Hue Bridge (Dev)"' \
+  'title: "Manage Hue Bridges"' 'title: "Manage Hue Bridges (Dev)"' \
+  'Run Verify Hue Bridge to' 'Run Verify Hue Bridge (Dev) to' \
   'detail: "Philips Hue"' 'detail: "Philips Hue (Dev)"'
 
 rewrite "$SCRIPT_INPUT_FILE_2" "$SCRIPT_OUTPUT_FILE_1" \
   '@objc(HueExtension)' '@objc(HueExtensionDev)' \
   '"Hue Control"' '"Hue Control Dev"' \
+  'run Verify Hue Bridge in' 'run Verify Hue Bridge (Dev) in' \
   '"hue.groups"' '"hue-dev.groups"' \
   '"hue.actions"' '"hue-dev.actions"' \
   '"Hue Groups"' '"Hue Groups Dev"' \

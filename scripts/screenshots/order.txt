@@ -6,5 +6,3 @@ turn-on
 turn-off
 manual-connection
 check-connection
-manage-bridges
-disconnect-bridge
