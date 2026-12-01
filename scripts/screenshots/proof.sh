@@ -18,7 +18,7 @@ vm_pid=
 clone_requested=false
 step="check host prerequisites"
 mode=${1:-}
-[[ -z "$mode" || "$mode" == --all || "$mode" == --publish ]] || exit 2
+[[ -z "$mode" || "$mode" == --all || "$mode" == --publish || "$mode" == --fresh-scope ]] || exit 2
 
 clean_clone() {
   if [[ -n "$vm_pid" ]]; then
@@ -46,7 +46,7 @@ cleanup() {
     status=1
   fi
   if [[ -n "$staging" ]]; then
-    if (( status == 0 )) && [[ "$mode" != --publish ]]; then
+    if (( status == 0 )) && [[ "$mode" != --publish && "$mode" != --fresh-scope ]]; then
       printf 'Staged PNGs: %s\n' "$staging"
     else
       rm -rf -- "$staging"
@@ -86,7 +86,7 @@ ssh_guest() {
 cp scripts/screenshots/guest-proof.sh "$staging/guest-proof.sh"
 cp scripts/screenshots/order.txt "$staging/order.txt"
 payload=(guest-proof.sh tuna-windows order.txt)
-if [[ -n "$mode" ]]; then
+if [[ "$mode" == --all || "$mode" == --publish ]]; then
   cp -L "$(bun -e 'console.log(process.execPath)')" "$staging/bun"
   cp packages/hue-mock/server.ts "$staging/mock-hue.ts"
   payload+=(bun mock-hue.ts)
@@ -95,7 +95,10 @@ fi
 capture_appearance() {
   local appearance=$1
   local guest_mode=--launcher
-  [[ -z "$mode" ]] || guest_mode=--all
+  case "$mode" in
+    --all|--publish) guest_mode=--all ;;
+    --fresh-scope) guest_mode=--fresh-scope ;;
+  esac
   step="clone the prepared VM $image for $appearance appearance"
   export TART_NO_AUTO_PRUNE=1
   if "$tart" get "$clone" >/dev/null 2>&1; then
@@ -127,6 +130,10 @@ capture_appearance() {
 
   step="capture $appearance screenshots in the guest"
   SSH_LIMIT=300 ssh_guest "/bin/bash ~/tuna-hue-screenshot-run/guest-proof.sh $guest_mode $appearance"
+  if [[ "$mode" == --fresh-scope ]]; then
+    clean_clone
+    return
+  fi
   ssh_guest 'cd ~/tuna-hue-screenshot-run && tar -czf - *.png' | tar -xzf - -C "$staging"
 
   step="validate the $appearance launcher PNG"
@@ -142,6 +149,7 @@ capture_appearance() {
 }
 
 capture_appearance light
+[[ "$mode" != --fresh-scope ]] || exit 0
 capture_appearance dark
 for item in "${payload[@]}" tart.log; do rm "$staging/$item"; done
 

@@ -114,13 +114,22 @@ ditto TunaHue.framework "$extensions/TunaHue.framework"
 pkill -TERM -x Tuna || true
 tuna_stopped() { ! pgrep -x Tuna >/dev/null; }
 wait_for tuna_stopped
-# Match the pinned Tuna Sources UI: All removes the override.
 defaults export "$tuna" preferences.plist
-if /usr/libexec/PlistBuddy -c "Print :CatalogScopes:hue.groups" preferences.plist >/dev/null 2>&1; then
-  /usr/libexec/PlistBuddy -c "Delete :CatalogScopes:hue.groups" preferences.plist
+if [[ "$mode" == --fresh-scope ]]; then
+  step="verify that the guest has no saved Hue search scope"
+  if /usr/libexec/PlistBuddy -c "Print :CatalogScopes:hue.groups" preferences.plist >/dev/null 2>&1 ||
+    defaults read "$tuna" SearchCatalogGlobalDefaultsSeededCatalogs 2>/dev/null | grep -Fq '"hue.groups"'; then
+    echo "The prepared guest already has a Hue search scope. Use a guest that has never loaded Hue." >&2
+    exit 1
+  fi
+else
+  # Match the pinned Tuna Sources UI: All removes the override.
+  if /usr/libexec/PlistBuddy -c "Print :CatalogScopes:hue.groups" preferences.plist >/dev/null 2>&1; then
+    /usr/libexec/PlistBuddy -c "Delete :CatalogScopes:hue.groups" preferences.plist
+  fi
+  defaults import "$tuna" preferences.plist
+  defaults write "$tuna" SearchCatalogGlobalDefaultsSeededCatalogs -array-add hue.groups
 fi
-defaults import "$tuna" preferences.plist
-defaults write "$tuna" SearchCatalogGlobalDefaultsSeededCatalogs -array-add hue.groups
 defaults write "$tuna" AutomaticallyShowResults -bool YES
 defaults write "$tuna" ShowResultsImmediatelyOnActivation -bool YES
 
@@ -159,10 +168,14 @@ launcher_window() {
 }
 
 step="verify the Hue command and expanded results"
+if [[ "$mode" == --fresh-scope ]]; then
+  step="find the Hue command in global search without a scope override"
+fi
 last_search=-3
 launcher_ready() {
   if launcher_window && observe &&
     jq -e --arg label "$launcher_label" 'any(.data.ui_elements[]; .label == $label)' ax.json >/dev/null; then
+    [[ "$mode" != --fresh-scope ]] || return 0
     if ./tuna-windows | jq -e --argjson id "$window" '
       any(.[]; .kCGWindowNumber == $id and .kCGWindowBounds.Height == 826)
     ' >/dev/null; then
@@ -194,6 +207,11 @@ capture() {
   pb see --window-id "$window" --mode window --no-elements --retina --capture-engine cg \
     --timeout 10s --format png --path "$PWD/$filename" | jq -e '.success' >/dev/null
 }
+if [[ "$mode" == --fresh-scope ]]; then
+  echo "Found $launcher_label in global search without a scope override."
+  exit 0
+fi
+
 step="capture the exact Retina window"
 capture find-hue-command
 [[ "$mode" == --all ]] || exit 0

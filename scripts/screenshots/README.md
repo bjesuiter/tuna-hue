@@ -52,6 +52,12 @@ exchanging the screenshot directory.
 Use `bun run screenshots:proof` to stage both launcher captures, or
 `bun run screenshots:proof --all` to stage all 20 raw captures for inspection.
 
+Run `bun run screenshots:proof --fresh-scope` to test whether a newly loaded
+Hue catalog appears in global search using its declared default. This checks
+one light guest without applying the scope override used for screenshots.
+Tuna 0.113 and 0.114 seed the catalog as None on first launch, so the probe
+currently fails on those versions.
+
 ## Prepare the guest once
 
 1. Start with this pinned vanilla [Tart macOS Tahoe image](https://tart.run/quick-start/).
