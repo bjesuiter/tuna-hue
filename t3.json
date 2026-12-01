@@ -3,7 +3,7 @@
   "scripts": [
     {
       "name": "Install deps",
-      "command": "if [ -f .gitmodules ] && [ ! -e TunaExtensions/.git ]; then git submodule update --init -- TunaExtensions || exit $?; fi\nbun i",
+      "command": "bash scripts/setup-worktree.sh && bun i",
       "icon": "configure",
       "async": false,
       "runOnWorktreeCreate": true
