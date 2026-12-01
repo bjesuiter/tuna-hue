@@ -1,6 +1,6 @@
 ---
 name: tuna-hue-screenshots
-description: Capture, verify, or publish Tuna Hue screenshots in the Tart VM or record repro videos with click and keyboard overlays. Use for the screenshot proof, fresh-scope probe, or mock-bridge UI captures in this repo.
+description: Capture, verify, or publish Tuna Hue screenshots in the Tart VM. Use for the screenshot proof, fresh-scope probe, or mock-bridge UI captures in this repo.
 ---
 
 # Tuna Hue screenshots
@@ -30,5 +30,5 @@ website captures, run `bun run sync-screenshots`. Store media goes in the
 inner repo's commit. Follow the outer repo's submodule-pin instructions when
 committing it.
 
-For a repro video, read [recording](references/recording.md). For an interactive
-Mock Hue Bridge or standalone smoke test, read [mock bridge](references/mock-bridge.md).
+For an interactive Mock Hue Bridge or standalone smoke test, read
+[mock bridge](references/mock-bridge.md).

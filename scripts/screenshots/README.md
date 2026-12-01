@@ -21,7 +21,9 @@ The walkthrough and repository README display the light variants.
 
 ## Run the screenshot workflow
 
-See the [repo-local screenshot skill](../../.agents/skills/tuna-hue-screenshots/SKILL.md) for proof runs, publishing, and video recording.
+See the [screenshot skill](../../.agents/skills/tuna-hue-screenshots/SKILL.md) for
+proof runs and publishing and the [recording skill](../../.agents/skills/tuna-hue-recording/SKILL.md)
+for repro videos.
 
 ## Prepare the guest once
 
