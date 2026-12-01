@@ -12,6 +12,7 @@
     "@fontsource-variable/geist": "^5.3.0",
     "@fontsource-variable/geist-mono": "^5.3.0",
     "astro": "^7.4.13",
+    "astro-gallery": "1.5.0",
     "takumi-js": "2.22.1"
   }
 }

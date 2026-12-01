@@ -1,6 +1,5 @@
 ---
 import type { ComponentProps } from 'astro/types';
-import JourneyImagePreview from './JourneyImagePreview.astro';
 import JourneyShots from './JourneyShots.astro';
 import findCommandLight from '../assets/screenshots/01-find-hue-command-light.png';
 import findCommandDark from '../assets/screenshots/01-find-hue-command-dark.png';
@@ -25,8 +24,8 @@ import disconnectDark from '../assets/screenshots/10-disconnect-bridge-dark.png'
 
 const installHref = import.meta.env.BASE_URL.replace(/\/$/, '') + '/install/';
 const pairingShots = [
-  { light: pressButtonLight, dark: pressButtonDark, previewBounds: [96, 60, 672, 784], alt: 'Tuna shows where to press the physical link button on a Hue Bridge.', caption: 'Press the link button' },
-  { light: connectedLight, dark: connectedDark, previewBounds: [96, 60, 552, 417], alt: 'Tuna confirms that the Hue Bridge is connected.', caption: 'Finish pairing' },
+  { light: pressButtonLight, dark: pressButtonDark, alt: 'Tuna shows where to press the physical link button on a Hue Bridge.', caption: 'Press the link button' },
+  { light: connectedLight, dark: connectedDark, alt: 'Tuna confirms that the Hue Bridge is connected.', caption: 'Finish pairing' },
 ] satisfies ComponentProps<typeof JourneyShots>['shots'];
 ---
 
@@ -42,8 +41,8 @@ const pairingShots = [
         <p>Once the extension is installed, open Tuna, search for <strong>Hue</strong>, and run <strong>Connect First Hue Bridge</strong>.</p>
         <p>If the command is missing, set <strong>Sources → Hue Groups → In global search</strong> to <strong>All</strong>.</p>
       </div>
-      <JourneyShots shots={[
-        { light: findCommandLight, dark: findCommandDark, previewBounds: [328, 112, 928, 496], alt: 'Connect First Hue Bridge selected in Tuna search.' },
+      <JourneyShots album="Find Hue in Tuna" shots={[
+        { light: findCommandLight, dark: findCommandDark, alt: 'Connect First Hue Bridge selected in Tuna search.' },
       ]} />
     </li>
 
@@ -53,8 +52,8 @@ const pairingShots = [
         <h2>Pair your bridge</h2>
         <p>Keep your Mac and bridge on the same network. Allow local network access if macOS asks. Select your bridge, choose <strong>Continue</strong>, then press the physical link button when prompted.</p>
       </div>
-      <JourneyShots shots={[
-        { light: chooseBridgeLight, dark: chooseBridgeDark, previewBounds: [96, 60, 936, 777], alt: 'Add Hue Bridge dialog with a discovered bridge selected.', caption: 'Choose your bridge' },
+      <JourneyShots album="Pair your bridge" shots={[
+        { light: chooseBridgeLight, dark: chooseBridgeDark, alt: 'Add Hue Bridge dialog with a discovered bridge selected.', caption: 'Choose your bridge' },
         ...pairingShots,
       ]} />
     </li>
@@ -65,9 +64,9 @@ const pairingShots = [
         <h2>Control a room or zone</h2>
         <p>Search by name and look for <strong>Hue Room</strong> or <strong>Hue Zone</strong> in the result details. Press <kbd>Tab</kbd> to choose an available action and <kbd>Return</kbd> to run it.</p>
       </div>
-      <JourneyShots shots={[
-        { light: turnOnLight, dark: turnOnDark, previewBounds: [19, 4, 928, 491], alt: 'A bedroom selected with the Turn On action.', caption: 'Turn on a room' },
-        { light: turnOffLight, dark: turnOffDark, thumbBounds: [328, 112, 928, 496], previewBounds: [328, 112, 928, 1428], alt: 'A living-room group selected with the Turn Off action.', caption: 'Turn off a group' },
+      <JourneyShots album="Control a room or zone" shots={[
+        { light: turnOnLight, dark: turnOnDark, alt: 'A bedroom selected with the Turn On action.', caption: 'Turn on a room' },
+        { light: turnOffLight, dark: turnOffDark, alt: 'A living-room group selected with the Turn Off action.', caption: 'Turn off a group' },
       ]} />
     </li>
   </ol>
@@ -85,8 +84,8 @@ const pairingShots = [
         </summary>
         <div class="answer" id="manual-bridge-setup">
           <p>Keep your Mac and bridge on the same network. In the bridge picker, try <strong>Refresh</strong> or choose <strong>Connect manually…</strong>. Enter your bridge’s local IPv4 address and choose <strong>Continue</strong>. Press the physical link button when Tuna prompts you, then choose <strong>Done</strong> once the bridge is connected.</p>
-          <JourneyShots shots={[
-            { light: manualLight, dark: manualDark, previewBounds: [96, 60, 736, 644], alt: 'Enter Hue Bridge IP Address dialog with a single Bridge IP address field.', caption: 'Enter the bridge’s IPv4 address' },
+          <JourneyShots album="Manual bridge setup" shots={[
+            { light: manualLight, dark: manualDark, alt: 'Enter Hue Bridge IP Address dialog with a single Bridge IP address field.', caption: 'Enter the bridge’s IPv4 address' },
             ...pairingShots,
           ]} />
         </div>
@@ -99,8 +98,8 @@ const pairingShots = [
         </summary>
         <div class="answer">
           <p>Choose <strong>Check Connection</strong> to fetch the latest status. Power actions return when at least one light in the group is reachable.</p>
-          <JourneyShots shots={[
-            { light: checkConnectionLight, dark: checkConnectionDark, thumbBounds: [328, 112, 928, 496], previewBounds: [328, 112, 928, 1428], alt: 'A kitchen room selected with the Check Connection action.', caption: 'Refresh the room’s connection status' },
+          <JourneyShots album="Check light connection" shots={[
+            { light: checkConnectionLight, dark: checkConnectionDark, alt: 'A kitchen room selected with the Check Connection action.', caption: 'Refresh the room’s connection status' },
           ]} />
         </div>
       </details>
@@ -112,16 +111,15 @@ const pairingShots = [
         </summary>
         <div class="answer">
           <p>Run <strong>Add Hue Bridge</strong> to connect another bridge. To remove one, run <strong>Manage Hue Bridges</strong>, select the bridge, and confirm <strong>Disconnect</strong>. Tuna removes its saved application key from this Mac.</p>
-          <JourneyShots shots={[
-            { light: manageBridgesLight, dark: manageBridgesDark, previewBounds: [96, 60, 816, 521], alt: 'Manage Hue Bridges dialog with a connected bridge selected.', caption: 'Select the bridge to remove' },
-            { light: disconnectLight, dark: disconnectDark, previewBounds: [96, 60, 552, 501], alt: 'Disconnect confirmation explaining that Tuna removes the saved application key.', caption: 'Confirm disconnect' },
+          <JourneyShots album="Manage Hue bridges" shots={[
+            { light: manageBridgesLight, dark: manageBridgesDark, alt: 'Manage Hue Bridges dialog with a connected bridge selected.', caption: 'Select the bridge to remove' },
+            { light: disconnectLight, dark: disconnectDark, alt: 'Disconnect confirmation explaining that Tuna removes the saved application key.', caption: 'Confirm disconnect' },
           ]} />
         </div>
       </details>
     </div>
   </section>
 </section>
-<JourneyImagePreview />
 
 <style>
   h1 { max-width: 15ch; }

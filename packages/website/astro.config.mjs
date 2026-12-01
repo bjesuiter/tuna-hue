@@ -1,5 +1,6 @@
 import sitemap from '@astrojs/sitemap';
 import { defineConfig, fontProviders } from 'astro/config';
+import gallery from 'astro-gallery';
 import { spawnSync } from 'node:child_process';
 import { fontFiles } from './fonts.mjs';
 
@@ -20,7 +21,7 @@ export default defineConfig({
       'import.meta.env.BUILD_COMMIT': JSON.stringify(commit ?? ''),
     },
   },
-  integrations: [sitemap()],
+  integrations: [sitemap(), gallery({ structuredData: false })],
   fonts: [
     {
       provider: fontProviders.local(),
