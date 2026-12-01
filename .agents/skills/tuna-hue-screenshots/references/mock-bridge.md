@@ -37,8 +37,9 @@ Set `bridge_ca` to the CA PEM path printed by the mock. After choosing
 curl --fail --cacert "$bridge_ca" -X POST https://127.0.0.1/__mock/link-button
 ```
 
-For manual pairing, enter address `127.0.0.1`, bridge ID `001788fffe000001`
-and application key `tuna-hue-demo-key`. The server starts with **Bedroom**
+For manual pairing, choose **Connect manually…** and enter `127.0.0.1`.
+After the link-button prompt appears, use the same mock button command above.
+The server starts with **Bedroom**
 off, **Living Room** on, and **Kitchen** offline. It generates a new CA on
 every restart, so relaunch Tuna with the new CA path. On a persistent guest,
 disconnect the mock before stopping it.
@@ -64,10 +65,9 @@ curl --fail --cacert "$bridge_ca" https://hue-bridge.localhost/api/config
 ```
 
 Set `bridge_cert`, `bridge_key`, and `bridge_ca` to the printed bridge
-certificate, private key file, and CA PEM paths. Launch Tuna with the CA path
-as above. In the manual pairing form, use `hue-bridge.localhost` as the bridge
-address and enter the same bridge ID and application key. Portless may request administrator access to bind
-port 443 and sync the name for macOS's resolver.
+certificate, private key file, and CA PEM paths. Portless may request
+administrator access to bind port 443 and sync the name for macOS's resolver.
+Use the direct loopback setup above to test the launcher’s IPv4 pairing form.
 
 Stop the proxy with `npx --yes portless@0.18.1 proxy stop` from the same
 terminal, then stop the mock. Restart both together when the mock generates a
