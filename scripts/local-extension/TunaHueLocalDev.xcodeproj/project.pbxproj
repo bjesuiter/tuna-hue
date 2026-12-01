@@ -15,6 +15,8 @@
 		AAAAAAAAAAAAAAAAAAAAAAB8 /* HueCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAAAAAAAAAAAAAAAAAAAAAB7; };
 		AAAAAAAAAAAAAAAAAAAAAABA /* HueItems.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAAAAAAAAAAAAAAAAAAAAAB9; };
 		AAAAAAAAAAAAAAAAAAAAAABC /* HuePairing.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAAAAAAAAAAAAAAAAAAAAABB; };
+		AAAAAAAAAAAAAAAAAAAAAAC1 /* HueBridgeWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAAAAAAAAAAAAAAAAAAAAAC0; };
+		AAAAAAAAAAAAAAAAAAAAAAC2 /* HueBridgeWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAAAAAAAAAAAAAAAAAAAAAC0; };
 		AAAAAAAAAAAAAAAAAAAAAABE /* HueVMNetwork.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAAAAAAAAAAAAAAAAAAAAABD; };
 		BBBBBBBBBBBBBBBBBBBB0001 /* HueActions.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAAAAAAAAAAAAAAAAAAAAAB5; };
 		BBBBBBBBBBBBBBBBBBBB0002 /* HueBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAAAAAAAAAAAAAAAAAAAAAA9; };
@@ -39,6 +41,7 @@
 		AAAAAAAAAAAAAAAAAAAAAAB7 /* HueCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "../../TunaExtensions/HueExtension/HueCatalog.swift"; sourceTree = "<group>"; };
 		AAAAAAAAAAAAAAAAAAAAAAB9 /* HueItems.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "../../TunaExtensions/HueExtension/HueItems.swift"; sourceTree = "<group>"; };
 		AAAAAAAAAAAAAAAAAAAAAABB /* HuePairing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "../../TunaExtensions/HueExtension/HuePairing.swift"; sourceTree = "<group>"; };
+		AAAAAAAAAAAAAAAAAAAAAAC0 /* HueBridgeWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "../../TunaExtensions/HueExtension/HueBridgeWindow.swift"; sourceTree = "<group>"; };
 		AAAAAAAAAAAAAAAAAAAAAABD /* HueVMNetwork.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "../screenshots/HueVMNetwork.swift"; sourceTree = "<group>"; };
 		BBBBBBBBBBBBBBBBBBBB000B /* HueNetwork.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "../../TunaExtensions/HueExtension/HueNetwork.swift"; sourceTree = "<group>"; };
 		BBBBBBBBBBBBBBBBBBBB000C /* TunaHueDev.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = TunaHueDev.framework; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -54,6 +57,7 @@
 			children = (
 				AAAAAAAAAAAAAAAAAAAAAAB5 /* HueActions.swift */,
 				AAAAAAAAAAAAAAAAAAAAAAA9 /* HueBridge.swift */,
+				AAAAAAAAAAAAAAAAAAAAAAC0 /* HueBridgeWindow.swift */,
 				AAAAAAAAAAAAAAAAAAAAAAB7 /* HueCatalog.swift */,
 				AAAAAAAAAAAAAAAAAAAAAAB0 /* HueConnections.swift */,
 				AAAAAAAAAAAAAAAAAAAAAAA8 /* HueExtension.swift */,
@@ -114,6 +118,7 @@
 				AAAAAAAAAAAAAAAAAAAAAAAA /* HueExtension.swift in Sources */,
 				AAAAAAAAAAAAAAAAAAAAAABA /* HueItems.swift in Sources */,
 				AAAAAAAAAAAAAAAAAAAAAABC /* HuePairing.swift in Sources */,
+				AAAAAAAAAAAAAAAAAAAAAAC1 /* HueBridgeWindow.swift in Sources */,
 				AAAAAAAAAAAAAAAAAAAAAABE /* HueVMNetwork.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -129,6 +134,7 @@
 				BBBBBBBBBBBBBBBBBBBB0005 /* HueExtension.swift in Sources */,
 				BBBBBBBBBBBBBBBBBBBB0006 /* HueItems.swift in Sources */,
 				BBBBBBBBBBBBBBBBBBBB0007 /* HuePairing.swift in Sources */,
+				AAAAAAAAAAAAAAAAAAAAAAC2 /* HueBridgeWindow.swift in Sources */,
 				BBBBBBBBBBBBBBBBBBBB0008 /* HueNetwork.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
