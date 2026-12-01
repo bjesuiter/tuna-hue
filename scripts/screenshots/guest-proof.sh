@@ -345,12 +345,14 @@ select_action() {
 step="capture Bedroom with Turn On"
 wait_for open_search Bedroom Bedroom 'Turn On'
 capture turn-on
+press escape
 
 step="capture Living Room with Turn Off"
 wait_for open_search Living%20Room 'Living Room' 'Turn Off'
 if ! expanded_search_ready 'Living Room' 'Turn Off'; then press down; fi
 wait_for expanded_search_ready 'Living Room' 'Turn Off'
 capture turn-off
+press escape
 
 step="capture offline Kitchen with Check Connection"
 wait_for open_search Kitchen Kitchen 'Check Connection'

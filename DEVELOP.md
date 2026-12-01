@@ -61,7 +61,7 @@ hue_ca="$HOME/Downloads/hue-ca.pem"
   "https://$bridge_id/api"
 ```
 
-Copy the returned `success.username` into the **Application Key** field. Save the connection, browse **Hue Bridges** (or **Hue Bridges Dev**), run **Verify Hue Bridge**, and confirm the bridge shown. If the bridge reports that the link button was not pressed, press it again immediately before retrying. [Philips Hue pairing guide](https://developers.meethue.com/develop/get-started-2/)
+Copy the returned `success.username` into the **Application Key** field and save the connection. In **Hue Bridges**, run **Verify Hue Bridge**. In the Dev build, use **Hue Bridges Dev → Verify Hue Bridge (Dev)**. Confirm the bridge shown. If the bridge reports that the link button was not pressed, press it again immediately before retrying. [Philips Hue pairing guide](https://developers.meethue.com/develop/get-started-2/)
 
 ## Marketing site
 
