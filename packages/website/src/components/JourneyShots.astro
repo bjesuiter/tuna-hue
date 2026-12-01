@@ -1,5 +1,5 @@
 ---
-import JustifiedGallery from 'astro-gallery/components/JustifiedGallery.astro';
+import ImageGallery from 'astro-gallery/components/ImageGallery.astro';
 import type { ImageMetadata } from 'astro';
 
 interface Props {
@@ -17,12 +17,12 @@ const { album, shots } = Astro.props;
 
 {(['light', 'dark'] as const).map(appearance => (
   <div class="shots" data-appearance={appearance}>
-    <JustifiedGallery
+    <ImageGallery
       album={album}
       images={shots.map(({ alt, caption, ...variants }) => ({ src: variants[appearance], alt, caption }))}
-      rowHeight={160}
+      variant="masonry"
+      columns={shots.length === 1 ? 1 : 2}
       gap="var(--space-s)"
-      eager={0}
     />
   </div>
 ))}
@@ -33,14 +33,16 @@ const { album, shots } = Astro.props;
   :global(:root[data-lamp="off"]) .shots[data-appearance="light"] { display: none; }
   :global(:root[data-lamp="off"]) .shots[data-appearance="dark"] { display: block; }
 
-  .shots :global(.asg-jgallery) { margin: 0 !important; }
-  .shots :global(.asg-jgallery__cell) { max-inline-size: 100%; }
-  .shots :global(.asg-jgallery__figure) {
+  .shots :global(.asg-gallery) { margin: 0 !important; }
+  .shots :global(.asg-gallery__item) {
     border: 0;
     border-radius: var(--space-2xs);
     background: transparent;
   }
-  .shots :global(.asg-jgallery__item:focus-visible) {
+  .shots :global(.asg-gallery__item:is(:hover, :focus-visible) img) {
+    transform: none;
+  }
+  .shots :global(.asg-gallery__item:focus-visible) {
     outline-color: var(--ink);
     outline-offset: -2px;
   }
