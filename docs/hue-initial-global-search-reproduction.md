@@ -6,8 +6,9 @@ On the first load of a development installation of Hue Control, Tuna saved
 
 ## Reproduce
 
-1. Use a macOS VM where Tuna has never loaded Hue Control. Install the Hue
-   development framework into Tuna’s `ExtensionsDev` folder while Tuna is quit.
+1. Use a macOS VM where Tuna has never loaded Hue Control. With Tuna quit,
+   install the `TunaHue.framework` built by the `HueExtensionVM` target into
+   Tuna’s `ExtensionsDev` folder.
 2. Launch Tuna and search for `Hue` in Fuzzy Mode before changing any source
    settings.
 3. Check **Settings → Sources → Hue Groups → In global search**.
