@@ -277,7 +277,7 @@ capture choose-bridge
 
 step="capture the blank manual connection form"
 button 'Connect manually…'
-wait_for dialog 'Connect Bridge'
+wait_for dialog 'Enter Hue Bridge IP Address'
 capture manual-connection
 button 'Connect automatically'
 
