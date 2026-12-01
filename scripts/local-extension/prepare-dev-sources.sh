@@ -27,6 +27,7 @@ rewrite "$SCRIPT_INPUT_FILE_1" "$SCRIPT_OUTPUT_FILE_0" \
   'title: "Verify Hue Bridge"' 'title: "Verify Hue Bridge (Dev)"' \
   'title: "Manage Hue Bridges"' 'title: "Manage Hue Bridges (Dev)"' \
   'Open Hue Bridges and run Verify Hue Bridge to' 'Open Hue Bridges Dev and run Verify Hue Bridge (Dev) to' \
+  'Open Hue Bridges to add another' 'Open Hue Bridges Dev to add another' \
   'detail: "Philips Hue"' 'detail: "Philips Hue (Dev)"'
 
 rewrite "$SCRIPT_INPUT_FILE_2" "$SCRIPT_OUTPUT_FILE_1" \

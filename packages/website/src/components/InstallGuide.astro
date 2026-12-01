@@ -58,7 +58,7 @@ const buildExtension = 'bun run build:plugin';
 const installExtension = 'bun run install:plugin';
 
 const agentInstructions = 'Build and install Hue Control Dev on this Mac. Check for macOS 15+, Tuna 0.113+, Bun, and a compatible full Xcode installation first. Xcode 27.2 was used to verify the build. Run the following commands in order. Install only after the build succeeds. The install command restarts Tuna.';
-const agentFollowUp = 'Tell me when Hue Control Dev is installed and show me any errors you encounter. I’ll make the trust decision if prompted, then browse Hue Bridges Dev and pair my bridge.';
+const agentFollowUp = 'Tell me when Hue Control Dev is installed and show me any errors you encounter. I’ll make the trust decision if prompted, then run Connect First Hue Bridge (Dev).';
 const manualSetupHref = import.meta.env.BASE_URL.replace(/\/$/, '') + '/how-it-works/#manual-bridge-setup';
 ---
 
@@ -67,7 +67,7 @@ const manualSetupHref = import.meta.env.BASE_URL.replace(/\/$/, '') + '/how-it-w
     <div>
       <p class="label">Recommended install</p>
       <h1 id="install-title">Install Tuna Hue Control</h1>
-      <p class="store-intro">Find <strong>Hue Control</strong> in Tuna’s Extension Store and choose <strong>Install</strong>. In Tuna, browse <strong>Hue Bridges</strong> with <strong>Right Arrow</strong> and run <strong>Connect First Hue Bridge</strong>. On Hue Control 0.1, find that command directly in search.</p>
+      <p class="store-intro">Find <strong>Hue Control</strong> in Tuna’s Extension Store and choose <strong>Install</strong>. In Tuna, search for <strong>Connect First Hue Bridge</strong> and press <strong>Return</strong>.</p>
       <a class="store-link pill" href="tuna://settings/extension-store">Open Tuna Extension Store</a>
     </div>
     <Image
@@ -142,7 +142,7 @@ const manualSetupHref = import.meta.env.BASE_URL.replace(/\/$/, '') + '/how-it-w
           <span class="number label" aria-hidden="true">04</span>
           <h3>Connect your bridge</h3>
           <p>After Tuna reopens, confirm the trust prompt if you trust the source you built. Open <strong>Settings → Sources</strong> and check that <strong>Hue Groups Dev</strong> appears.</p>
-          <p>Search for <strong>Hue Bridges Dev</strong>, press <strong>Right Arrow</strong>, and run <strong>Connect First Hue Bridge (Dev)</strong>.</p>
+          <p>Search for <strong>Connect First Hue Bridge (Dev)</strong> and press <strong>Return</strong>.</p>
           <p>Allow local network access if macOS asks. Select your bridge, choose <strong>Continue</strong>, and press the physical link button when prompted. Once Tuna confirms the connection, search for a room or zone to control its lights.</p>
           <p>If your bridge doesn’t appear, <a href={manualSetupHref} data-lamp-link>connect it manually using its local IPv4 address</a>.</p>
         </li>

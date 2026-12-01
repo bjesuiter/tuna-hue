@@ -172,20 +172,6 @@ if [[ "$mode" == --fresh-scope ]]; then
   step="find the Hue command in global search without a scope override"
 fi
 last_search=-3
-bridge_root_ready() {
-  if launcher_window && observe && jq -e --arg command "$launcher_label" '
-    any(.data.ui_elements[]; .label == "Hue Bridges") and
-    all(.data.ui_elements[]; .label != $command)
-  ' ax.json >/dev/null; then
-    return 0
-  fi
-  if (( SECONDS - last_search >= 3 )); then
-    open 'tuna://search?q=Hue%20Bridges'
-    last_search=$SECONDS
-  fi
-  return 1
-}
-
 launcher_ready() {
   if launcher_window && observe &&
     jq -e --arg label "$launcher_label" 'any(.data.ui_elements[]; .label == $label)' ax.json >/dev/null; then
@@ -200,13 +186,12 @@ launcher_ready() {
       # The guest is dedicated to this run and the observed panel belongs to Tuna.
       pb press down --foreground --no-auto-focus >key-fallback.json || true
     fi
+  elif (( SECONDS - last_search >= 3 )); then
+    open 'tuna://search?q=Connect%20First%20Hue%20Bridge'
+    last_search=$SECONDS
   fi
   return 1
 }
-wait_for bridge_root_ready
-if ! pb press right --app "$tuna" --foreground >key.json; then
-  pb press right --foreground --no-auto-focus >key-fallback.json
-fi
 if ! wait_for launcher_ready; then
   ./tuna-windows >&2
   [[ ! -s key.json ]] || jq -c '{success, error, outcome}' key.json >&2
@@ -223,7 +208,7 @@ capture() {
     --timeout 10s --format png --path "$PWD/$filename" | jq -e '.success' >/dev/null
 }
 if [[ "$mode" == --fresh-scope ]]; then
-  echo "Found Hue Bridges in global search and $launcher_label inside it without a scope override."
+  echo "Found $launcher_label in global search without a scope override."
   exit 0
 fi
 
