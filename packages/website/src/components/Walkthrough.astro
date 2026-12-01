@@ -1,4 +1,5 @@
 ---
+import type { ComponentProps } from 'astro/types';
 import JourneyImagePreview from './JourneyImagePreview.astro';
 import JourneyShots from './JourneyShots.astro';
 import findCommandLight from '../assets/screenshots/01-find-hue-command-light.png';
@@ -23,6 +24,10 @@ import disconnectLight from '../assets/screenshots/10-disconnect-bridge-light.pn
 import disconnectDark from '../assets/screenshots/10-disconnect-bridge-dark.png';
 
 const installHref = import.meta.env.BASE_URL.replace(/\/$/, '') + '/install/';
+const pairingShots = [
+  { light: pressButtonLight, dark: pressButtonDark, previewBounds: [96, 60, 672, 784], alt: 'Tuna shows where to press the physical link button on a Hue Bridge.', caption: 'Press the link button' },
+  { light: connectedLight, dark: connectedDark, previewBounds: [96, 60, 552, 417], alt: 'Tuna confirms that the Hue Bridge is connected.', caption: 'Finish pairing' },
+] satisfies ComponentProps<typeof JourneyShots>['shots'];
 ---
 
 <section class="journey page-content" aria-labelledby="walkthrough">
@@ -50,8 +55,7 @@ const installHref = import.meta.env.BASE_URL.replace(/\/$/, '') + '/install/';
       </div>
       <JourneyShots shots={[
         { light: chooseBridgeLight, dark: chooseBridgeDark, previewBounds: [96, 60, 936, 777], alt: 'Add Hue Bridge dialog with a discovered bridge selected.', caption: 'Choose your bridge' },
-        { light: pressButtonLight, dark: pressButtonDark, previewBounds: [96, 60, 936, 784], alt: 'Tuna shows where to press the physical link button on a Hue Bridge.', caption: 'Press the link button' },
-        { light: connectedLight, dark: connectedDark, previewBounds: [96, 60, 552, 417], alt: 'Tuna confirms that the Hue Bridge is connected.', caption: 'Finish pairing' },
+        ...pairingShots,
       ]} />
     </li>
 
@@ -79,10 +83,11 @@ const installHref = import.meta.env.BASE_URL.replace(/\/$/, '') + '/install/';
           <span class="question">My bridge doesn’t appear</span>
           <span class="indicator" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         </summary>
-        <div class="answer">
-          <p>Choose <strong>Refresh</strong> in the bridge picker. You can also select <strong>Enter IP Address…</strong> and supply the local address, bridge ID, and Hue application key.</p>
+        <div class="answer" id="manual-bridge-setup">
+          <p>Keep your Mac and bridge on the same network. In the bridge picker, try <strong>Refresh</strong> or choose <strong>Connect manually…</strong>. Enter your bridge’s local IPv4 address and choose <strong>Continue</strong>. Press the physical link button when Tuna prompts you, then choose <strong>Done</strong> once the bridge is connected.</p>
           <JourneyShots shots={[
-            { light: manualLight, dark: manualDark, previewBounds: [96, 60, 736, 981], alt: 'Manual Connect Bridge form with blank address, bridge ID, optional certificate path, and application key fields.', caption: 'Enter bridge details manually' },
+            { light: manualLight, dark: manualDark, previewBounds: [96, 60, 736, 644], alt: 'Enter Hue Bridge IP Address dialog with a single Bridge IP address field.', caption: 'Enter the bridge’s IPv4 address' },
+            ...pairingShots,
           ]} />
         </div>
       </details>

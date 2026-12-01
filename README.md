@@ -19,6 +19,10 @@ You’ll need macOS 15 or later, Tuna 0.113 or later, and a Philips Hue Bridge o
 
    <img src="packages/website/src/assets/screenshots/04-bridge-connected-light.png" alt="Tuna confirms the Hue Bridge is connected" width="320">
 
+If your bridge doesn’t appear, choose **Connect manually…**, enter its local IPv4 address, and choose **Continue**. Press the physical link button when prompted.
+
+<img src="packages/website/src/assets/screenshots/07-manual-connection-light.png" alt="Tuna’s manual setup dialog with a single Bridge IP address field" width="360">
+
 ## Turn a room on or off
 
 1. Search for the room by name in Tuna and select the **Hue Room** result.

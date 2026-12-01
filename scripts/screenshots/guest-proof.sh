@@ -265,6 +265,14 @@ press() {
   jq -e '.success or .outcome.mutation_dispatched' key.json >/dev/null || { cat key.json >&2; return 1; }
 }
 
+type_text() {
+  pb type "$1" --app "$tuna" --foreground --accept-dispatched >type.json || true
+  if jq -e '.outcome.retry_safe and (.outcome.mutation_dispatched == false)' type.json >/dev/null; then
+    pb type "$1" --foreground --no-auto-focus --accept-dispatched >type.json || true
+  fi
+  jq -e '.success or .outcome.mutation_dispatched' type.json >/dev/null || { cat type.json >&2; return 1; }
+}
+
 picker_ready() {
   dialog "Select a Hue bridge to connect." &&
     jq -e 'any(.data.ui_elements[]; (.label // .value // "") | contains("Demo Hue Bridge"))' ax.json >/dev/null
@@ -279,11 +287,12 @@ step="capture the blank manual connection form"
 button 'Connect manually…'
 wait_for dialog 'Enter Hue Bridge IP Address'
 capture manual-connection
-button 'Connect automatically'
+
+step="submit the mock bridge IPv4 address"
+type_text 127.0.0.1
+button Continue
 
 step="capture the link-button prompt"
-wait_for picker_ready
-button Continue
 wait_for dialog 'Waiting for button press…'
 capture press-link-button
 curl --fail --silent --show-error --cacert "$bridge_ca" -X POST https://127.0.0.1/__mock/link-button
@@ -305,11 +314,7 @@ expanded_search_ready() {
 
 select_action() {
   press tab
-  pb type "$1" --app "$tuna" --foreground --accept-dispatched >type.json || true
-  if jq -e '.outcome.retry_safe and (.outcome.mutation_dispatched == false)' type.json >/dev/null; then
-    pb type "$1" --foreground --no-auto-focus --accept-dispatched >type.json || true
-  fi
-  jq -e '.success or .outcome.mutation_dispatched' type.json >/dev/null || { cat type.json >&2; return 1; }
+  type_text "$1"
 }
 
 step="capture Bedroom with Turn On"
