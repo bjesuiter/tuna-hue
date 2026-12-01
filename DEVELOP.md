@@ -79,4 +79,5 @@ browser CSS and only the fonts the route passes to it (Geist and Geist Mono).
 
 ## Website screenshots
 
-See the [screenshot inventory and Tart guest setup](scripts/screenshots/README.md).
+See the [screenshot inventory](scripts/screenshots/README.md) and the
+[repo-local screenshot skill](.agents/skills/tuna-hue-screenshots/SKILL.md).
