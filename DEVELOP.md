@@ -44,9 +44,9 @@ The extension stores a separate application key for each bridge in the macOS Key
 
 ## Create an application key for manual setup
 
-Use this procedure if you need a key for **Enter IP Address…**. Get the bridge’s local IPv4 address and full 16-character hexadecimal bridge ID from the [Hue discovery service](https://discovery.meethue.com) while on the same network.
+Use this procedure if you need a key for **Connect manually…**. Get the bridge’s local IPv4 address and full 16-character hexadecimal bridge ID from the [Hue discovery service](https://discovery.meethue.com) while on the same network.
 
-Have the Hue root CA PEM file available for the command below. The plugin itself uses the bundled Hue roots when you leave its certificate field blank. [Philips Hue HTTPS guidance](https://developers.meethue.com/develop/application-design-guidance/using-https/)
+Have the Hue root CA PEM file available for the command below. The extension verifies bridge certificates using its bundled Hue roots. [Philips Hue HTTPS guidance](https://developers.meethue.com/develop/application-design-guidance/using-https/)
 
 To create a key, set the shell variables to your bridge details, press the physical link button, then run:
 

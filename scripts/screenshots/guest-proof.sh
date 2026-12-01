@@ -258,7 +258,7 @@ wait_for picker_ready
 capture choose-bridge
 
 step="capture the blank manual connection form"
-button 'Enter IP Address…'
+button 'Connect manually…'
 wait_for dialog 'Connect Bridge'
 capture manual-connection
 button 'Connect automatically'
