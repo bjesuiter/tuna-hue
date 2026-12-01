@@ -63,7 +63,16 @@
 6. Verify the dedicated guest account can run the mock with noninteractive
    `sudo` to bind guest loopback port 443. The runner copies Bun from the host
    and uses the guest's OpenSSL to generate a fresh certificate.
-7. Shut down the prepared VM. Future runs clone that image. If you prepared it
+7. Install [ClickLight 0.17.0](https://github.com/aurorascharff/ClickLight/releases/tag/v0.17.0)
+   and [KeyCastr 0.11.1](https://github.com/keycastr/keycastr/releases/tag/v0.11.1)
+   in `/Applications`. Launch both apps and grant ClickLight **Accessibility**
+   and KeyCastr **Input Monitoring** in Privacy & Security. Relaunch both apps
+   after granting access. Set ClickLight's ring size to 85 and duration to 1.2
+   seconds. Set KeyCastr to **All Keys** with font size 33 and mouse events
+   set to **None**. Turn off automatic update checks and KeyCastr's
+   **Show preferences at launch**. Quit both apps before shutting down the
+   template. Launch them manually for [recording](../../tuna-hue-recording/SKILL.md).
+8. Shut down the prepared VM. Future runs clone that image. If you prepared it
    under a different name, set `TUNA_HUE_SCREENSHOT_VM` to its versioned local
    name or an OCI reference pinned by digest. Set `TUNA_HUE_SCREENSHOT_USER`
    if the guest account is other than `admin`. Optional overrides
