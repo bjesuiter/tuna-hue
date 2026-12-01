@@ -1,6 +1,8 @@
 ---
 import { Code } from 'astro:components';
+import { Image } from 'astro:assets';
 import type { ShikiTransformer, ThemeRegistration } from 'shiki';
+import turnOnScreenshot from '../assets/screenshots/05-turn-on-light.png';
 
 // HAST node types, taken from Shiki so the page needs no direct `hast` dependency.
 type HastRoot = Parameters<NonNullable<ShikiTransformer['root']>>[0];
@@ -48,98 +50,105 @@ const slashBreaks: ShikiTransformer = {
   },
 };
 
-const fetchSource = `git clone "https://github.com/bjesuiter/tuna-hue.git"
+const sourceUrl = 'https://github.com/bjesuiter/tuna-hue';
+const fetchSource = `git clone --recurse-submodules "${sourceUrl}"
 cd tuna-hue`;
 
-const buildExtension = `xcodebuild \\
-  -project packages/plugin/TunaHue.xcodeproj \\
-  -scheme TunaHue \\
-  -configuration Release \\
-  -destination 'generic/platform=macOS' \\
-  -derivedDataPath packages/plugin/build \\
-  build`;
+const buildExtension = 'bun run build:plugin';
+const installExtension = 'bun run install:plugin';
 
-const installExtension = `extensionsDir="$HOME/Library/Application Support/Tuna/ExtensionsDev"
-mkdir -p "$extensionsDir"
-ditto \\
-  packages/plugin/build/Build/Products/Release/TunaHue.framework \\
-  "$extensionsDir/TunaHue.framework"`;
-
-const agentInstructions = 'Build and install Tuna Hue Control on this Mac. Check for macOS 15+, Tuna 0.113+, and Xcode 16+ first. Run the following commands in order. Copy the framework only after the build succeeds.';
-const agentFollowUp = 'Tell me when the framework is installed and show me any errors you encounter. I’ll restart Tuna, make the trust decision if prompted, and pair my Hue Bridge with Connect First Hue Bridge.';
+const agentInstructions = 'Build and install Hue Control Dev on this Mac. Check for macOS 15+, Tuna 0.113+, Bun, and a compatible full Xcode installation first. Xcode 27.2 was used to verify the build. Run the following commands in order. Install only after the build succeeds. The install command restarts Tuna.';
+const agentFollowUp = 'Tell me when Hue Control Dev is installed and show me any errors you encounter. I’ll make the trust decision if prompted and pair my Hue Bridge with Connect First Hue Bridge (Dev).';
 const manualSetupHref = import.meta.env.BASE_URL.replace(/\/$/, '') + '/how-it-works/#manual-bridge-setup';
 ---
 
 <article class="guide page-content" aria-labelledby="install-title">
-  <h1 id="install-title">Install Tuna Hue Control</h1>
-  <p>Get it from Tuna’s extension store once it’s listed, or build it from source today, with your coding agent or by hand.</p>
-
-  <section class="install-card card glass-panel glass-rainbow" aria-labelledby="store-title">
-    <h2 id="store-title">Install from the extension store</h2>
-    <p class="availability">Tuna Hue Control might come to the store soon.</p>
-    <p>Extension developers and Tuna’s maintainer work together to review each extension by hand before it appears in the store.</p>
-    <p>In the meantime, you can <a href="#agent-build">ask your agent to build it</a> or <a href="#build-from-source">build it manually</a>.</p>
-  </section>
-
-  <section class="agent install-card card glass-panel glass-rainbow" aria-labelledby="agent-build">
-    <h2 id="agent-build">Let your agent build from source</h2>
-    <p>
-      Copy this prompt into a coding agent with Terminal access on the Mac where you use Tuna.
-      <span id="copy-prompt-status" role="status"></span>
-    </p>
-    <button type="button" class="copy-prompt pill" command="--copy" commandfor="agent-prompt" hidden>
-      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round">
-        <rect x="5.25" y="5.25" width="8.5" height="8.5" rx="1.25" />
-        <path d="M3.5 10.75A1.25 1.25 0 0 1 2.25 9.5v-6A1.25 1.25 0 0 1 3.5 2.25h6a1.25 1.25 0 0 1 1.25 1.25" />
-      </svg>
-      Copy prompt
-    </button>
-    <pre id="agent-prompt" class="agent-prompt" tabindex="0" role="region" aria-label="Prompt for your coding agent">{agentInstructions}{'\n\n'}<Code code={fetchSource} lang="bash" theme={codeTheme} transformers={[bareCode, slashBreaks]} />{'\n\n'}<Code code={buildExtension} lang="bash" theme={codeTheme} transformers={[bareCode, slashBreaks]} />{'\n\n'}<Code code={installExtension} lang="bash" theme={codeTheme} transformers={[bareCode, slashBreaks]} />{'\n\n'}{agentFollowUp}</pre>
-  </section>
-
-  <section class="source install-card card glass-panel glass-rainbow" aria-labelledby="build-from-source">
-    <h2 id="build-from-source">Build from source (manually)</h2>
-
-    <div class="requirements">
-      <h3>Before you start</h3>
-      <ul>
-        <li>macOS 15 or later</li>
-        <li>Tuna 0.113 or later</li>
-        <li>Xcode 16 or later, opened once to finish setup</li>
-        <li>A Philips Hue Bridge on the same network as your Mac</li>
-      </ul>
+  <section class="store-hero card glass-panel glass-rainbow" aria-labelledby="install-title">
+    <div>
+      <p class="label">Recommended install</p>
+      <h1 id="install-title">Install Tuna Hue Control</h1>
+      <p class="store-intro">Find <strong>Hue Control</strong> in Tuna’s Extension Store and choose <strong>Install</strong>. Then run <strong>Connect First Hue Bridge</strong> in Tuna to pair your bridge.</p>
+      <a class="store-link pill" href="tuna://settings/extension-store">Open Tuna Extension Store</a>
     </div>
-
-    <ol class="steps" role="list">
-      <li>
-        <span class="number label" aria-hidden="true">01</span>
-        <h3>Get the source</h3>
-        <p>Open Terminal and run these commands to download the source and enter its folder.</p>
-        <pre tabindex="0" role="region" aria-label="Download the source"><Code code={fetchSource} lang="bash" theme={codeTheme} transformers={[bareCode]} /></pre>
-      </li>
-      <li>
-        <span class="number label" aria-hidden="true">02</span>
-        <h3>Build the extension</h3>
-        <p>Run this in the same Terminal window. Xcode downloads the pinned TunaKit dependency on the first build.</p>
-        <pre tabindex="0" role="region" aria-label="Build the extension with Xcode"><Code code={buildExtension} lang="bash" theme={codeTheme} transformers={[bareCode]} /></pre>
-        <p>If Terminal reports that the active developer directory points to Command Line Tools, select your full Xcode installation under <strong>Xcode → Settings → Locations → Command Line Tools</strong> and rerun the build.</p>
-      </li>
-      <li>
-        <span class="number label" aria-hidden="true">03</span>
-        <h3>Copy the extension to Tuna</h3>
-        <p>After the build succeeds, create Tuna’s developer extensions folder and copy the framework into it.</p>
-        <pre tabindex="0" role="region" aria-label="Copy the framework into Tuna’s developer extensions folder"><Code code={installExtension} lang="bash" theme={codeTheme} transformers={[bareCode]} /></pre>
-      </li>
-      <li>
-        <span class="number label" aria-hidden="true">04</span>
-        <h3>Restart Tuna and connect your bridge</h3>
-        <p>Quit and reopen Tuna so it loads the framework. If Tuna asks you to trust the extension, confirm only if you trust the source you built. Open <strong>Settings → Sources</strong> and check that <strong>Hue Groups</strong> appears.</p>
-        <p>Search for <strong>Hue</strong> and run <strong>Connect First Hue Bridge</strong>. If the command is missing, set <strong>Hue Groups → In global search</strong> to <strong>All</strong>.</p>
-        <p>Allow local network access if macOS asks. Select your bridge, choose <strong>Continue</strong>, and press the physical link button when prompted. Once Tuna confirms the connection, search for a room or zone to control its lights.</p>
-        <p>If your bridge doesn’t appear, <a href={manualSetupHref} data-lamp-link>connect it manually using its local IPv4 address</a>.</p>
-      </li>
-    </ol>
+    <Image
+      class="store-screenshot"
+      src={turnOnScreenshot}
+      alt="Bedroom selected with the Turn On action in Tuna."
+      widths={[480, 720, 960]}
+      sizes="(min-width: 48rem) 27rem, 100vw"
+      format="webp"
+      fetchpriority="high"
+      loading="eager"
+    />
   </section>
+
+  <details class="build-options card glass-panel">
+    <summary>Build from source <span>(not recommended)</span></summary>
+    <p class="bridge-warning">
+      <strong>You’ll need to re-authenticate your Hue bridges.</strong>
+      The development build uses a different package ID from the store version, so it has its own saved bridge credentials.
+    </p>
+
+    <section class="agent build-method" aria-labelledby="agent-build">
+      <h2 id="agent-build">Let your agent build from source</h2>
+      <p>
+        Copy this prompt into a coding agent with Terminal access on the Mac where you use Tuna.
+        <span id="copy-prompt-status" role="status"></span>
+      </p>
+      <button type="button" class="copy-prompt pill" command="--copy" commandfor="agent-prompt" hidden>
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round">
+          <rect x="5.25" y="5.25" width="8.5" height="8.5" rx="1.25" />
+          <path d="M3.5 10.75A1.25 1.25 0 0 1 2.25 9.5v-6A1.25 1.25 0 0 1 3.5 2.25h6a1.25 1.25 0 0 1 1.25 1.25" />
+        </svg>
+        Copy prompt
+      </button>
+      <pre id="agent-prompt" class="agent-prompt" tabindex="0" role="region" aria-label="Prompt for your coding agent">{agentInstructions}{'\n\n'}<Code code={fetchSource} lang="bash" theme={codeTheme} transformers={[bareCode, slashBreaks]} />{'\n\n'}<Code code={buildExtension} lang="bash" theme={codeTheme} transformers={[bareCode, slashBreaks]} />{'\n\n'}<Code code={installExtension} lang="bash" theme={codeTheme} transformers={[bareCode, slashBreaks]} />{'\n\n'}{agentFollowUp}</pre>
+    </section>
+
+    <section class="build-method" aria-labelledby="build-from-source">
+      <h2 id="build-from-source">Build from source (manually)</h2>
+
+      <div class="requirements">
+        <h3>Before you start</h3>
+        <ul>
+          <li>macOS 15 or later</li>
+          <li>Tuna 0.113 or later</li>
+          <li>Bun and a compatible full Xcode installation, opened once to finish setup. The build was verified with Xcode 27.2.</li>
+          <li>A Philips Hue Bridge on the same network as your Mac</li>
+        </ul>
+      </div>
+
+      <ol class="steps" role="list">
+        <li>
+          <span class="number label" aria-hidden="true">01</span>
+          <h3>Get the source</h3>
+          <p>Open Terminal and clone the <a href={sourceUrl}>tuna-hue repository</a> with its pinned extension sources.</p>
+          <pre tabindex="0" role="region" aria-label="Download the source"><Code code={fetchSource} lang="bash" theme={codeTheme} transformers={[bareCode]} /></pre>
+        </li>
+        <li>
+          <span class="number label" aria-hidden="true">02</span>
+          <h3>Build the extension</h3>
+          <p>Run this from the cloned repository. The build script compiles Hue Control Dev, and Xcode downloads the pinned TunaKit dependency on the first build.</p>
+          <pre tabindex="0" role="region" aria-label="Build the extension with Xcode"><Code code={buildExtension} lang="bash" theme={codeTheme} transformers={[bareCode]} /></pre>
+          <p>If Terminal reports that the active developer directory points to Command Line Tools, select your full Xcode installation under <strong>Xcode → Settings → Locations → Command Line Tools</strong> and rerun the build.</p>
+        </li>
+        <li>
+          <span class="number label" aria-hidden="true">03</span>
+          <h3>Install Hue Control Dev</h3>
+          <p>After the build succeeds, run this command to install Hue Control Dev. The script verifies the framework’s signature and restarts Tuna.</p>
+          <pre tabindex="0" role="region" aria-label="Install Hue Control Dev"><Code code={installExtension} lang="bash" theme={codeTheme} transformers={[bareCode]} /></pre>
+        </li>
+        <li>
+          <span class="number label" aria-hidden="true">04</span>
+          <h3>Connect your bridge</h3>
+          <p>After Tuna reopens, confirm the trust prompt if you trust the source you built. Open <strong>Settings → Sources</strong> and check that <strong>Hue Groups Dev</strong> appears.</p>
+          <p>Search for <strong>Hue</strong> and run <strong>Connect First Hue Bridge (Dev)</strong>. If the command is missing, set <strong>Hue Groups Dev → In global search</strong> to <strong>All</strong>.</p>
+          <p>Allow local network access if macOS asks. Select your bridge, choose <strong>Continue</strong>, and press the physical link button when prompted. Once Tuna confirms the connection, search for a room or zone to control its lights.</p>
+          <p>If your bridge doesn’t appear, <a href={manualSetupHref} data-lamp-link>connect it manually using its local IPv4 address</a>.</p>
+        </li>
+      </ol>
+    </section>
+  </details>
 </article>
 
 <style>
@@ -150,14 +159,58 @@ const manualSetupHref = import.meta.env.BASE_URL.replace(/\/$/, '') + '/how-it-w
     --code-comment: var(--muted-ink);
     max-inline-size: 56rem;
   }
-  .guide h1 { max-inline-size: 15ch; }
-  .guide > p + .install-card { margin-block-start: var(--section-gap); }
-  .install-card + .install-card { margin-block-start: var(--space-l); }
-  p { color: var(--muted-ink); }
-  .install-card p { margin-block-start: var(--space-xs); }
-  .availability { color: var(--ink); font-weight: var(--weight-semibold); }
-  .agent { scroll-margin-block-start: var(--space-m); }
-  .source h2 { scroll-margin-block-start: var(--space-m); }
+  .store-hero {
+    display: grid;
+    align-items: center;
+    gap: var(--space-m);
+    padding-block: var(--section-gap);
+  }
+  .store-screenshot {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+  }
+  @media (min-width: 48rem) {
+    .store-hero {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .store-hero h1 {
+    max-inline-size: 15ch;
+    margin-block-start: var(--space-xs);
+  }
+  .store-intro {
+    max-inline-size: 45ch;
+    margin-block-start: var(--space-s);
+    font-size: var(--text-l);
+  }
+  .store-link {
+    --glass-control: var(--ink);
+    --glass-control-hover: color-mix(in oklch, var(--ink) 85%, var(--paper));
+    margin-block-start: var(--space-m);
+    background-image: none;
+    color: var(--paper);
+  }
+  .build-options { margin-block-start: var(--space-l); }
+  .build-options summary {
+    cursor: pointer;
+    font-weight: var(--weight-semibold);
+  }
+  p, .build-options summary span { color: var(--muted-ink); }
+  .build-options summary span { font-weight: normal; }
+  .bridge-warning {
+    margin-block-start: var(--space-m);
+    padding-inline-start: var(--space-s);
+    border-inline-start: 3px solid light-dark(oklch(49% .12 60), oklch(78% .13 80));
+  }
+  .bridge-warning strong { color: var(--ink); }
+  .build-method {
+    margin-block-start: var(--space-m);
+    padding-block-start: var(--space-m);
+    border-block-start: 1px solid var(--line);
+  }
+  .build-method p { margin-block-start: var(--space-xs); }
+  .build-method h2 { scroll-margin-block-start: var(--space-m); }
   .requirements { margin-block-start: var(--space-m); }
   .requirements ul { margin-block: var(--space-xs) 0; padding-inline-start: var(--space-m); color: var(--muted-ink); }
   .steps {
@@ -171,7 +224,6 @@ const manualSetupHref = import.meta.env.BASE_URL.replace(/\/$/, '') + '/how-it-w
   }
   .steps li:last-child { padding-block-end: 0; }
   .number { display: block; margin-block-end: var(--space-xs); color: var(--muted-ink); }
-  .steps p { margin-block-start: var(--space-xs); }
   pre {
     max-inline-size: 100%;
     margin-block: var(--space-xs) 0;

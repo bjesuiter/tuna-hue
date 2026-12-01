@@ -30,8 +30,13 @@ const pairingShots = [
 ---
 
 <section class="journey page-content" aria-labelledby="walkthrough">
-  <h1 id="walkthrough">From bridge to light switch.</h1>
-  <p>See how Tuna Hue Control pairs with your Hue Bridge and lets you switch rooms and zones from Tuna.</p>
+  <div class="journey-hero">
+    <div>
+      <h1 id="walkthrough">From bridge to light switch.</h1>
+      <p>See how Tuna Hue Control pairs with your Hue Bridge and lets you switch rooms and zones from Tuna.</p>
+    </div>
+    <a class="pill install-cta" href={installHref} data-lamp-link>Install now <span aria-hidden="true">→</span></a>
+  </div>
 
   <ol class="steps" role="list">
     <li class="card glass-panel glass-rainbow">
@@ -71,7 +76,7 @@ const pairingShots = [
     </li>
   </ol>
 
-  <a class="pill" href={installHref} data-lamp-link>Install now <span aria-hidden="true">→</span></a>
+  <a class="pill install-cta" href={installHref} data-lamp-link>Install now <span aria-hidden="true">→</span></a>
 
   <section class="help" aria-labelledby="help-title">
     <h2 id="help-title">Bridge setup and troubleshooting</h2>
@@ -123,6 +128,33 @@ const pairingShots = [
 
 <style>
   h1 { max-width: 15ch; }
+  .journey-hero {
+    display: grid;
+    align-items: center;
+    justify-items: start;
+    gap: var(--space-m);
+  }
+  .journey-hero p {
+    margin-block-start: var(--space-s);
+    font-size: var(--text-l);
+  }
+  .install-cta {
+    --glass-tint: linear-gradient(110deg in oklch, oklch(91% .1 90), oklch(83% .13 344), oklch(83% .1 285));
+    min-block-size: calc(var(--tap-target) + var(--space-xs));
+    padding-inline: var(--space-m);
+    color: oklch(23% .04 300);
+    font-size: var(--text-xl);
+  }
+  .install-cta:hover {
+    --glass-tint: linear-gradient(110deg in oklch, oklch(94% .11 90), oklch(87% .14 344), oklch(87% .12 285));
+  }
+  @media (min-width: 48rem) {
+    .journey-hero {
+      grid-template-columns: minmax(0, 2fr) minmax(max-content, 1fr);
+      column-gap: var(--space-l);
+    }
+    .journey-hero > .install-cta { justify-self: center; }
+  }
   .steps { list-style: none; margin: var(--section-gap) 0; padding: 0; display: grid; gap: var(--space-l); }
   li {
     display: grid;
