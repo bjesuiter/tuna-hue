@@ -15,8 +15,5 @@
     "screenshots:build": "bun --env-file=.env.local exec 'bash scripts/local-extension/build.sh vm'",
     "sync-screenshots": "bash scripts/sync-screenshots.sh",
     "screenshots:proof": "bash scripts/screenshots/proof.sh"
-  },
-  "patchedDependencies": {
-    "astro-gallery@1.5.0": "patches/astro-gallery@1.5.0.patch"
   }
 }
